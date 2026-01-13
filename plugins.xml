@@ -1,0 +1,5 @@
+<library path="adaptive_dwa_planner_plugin">
+  <class name="adaptive_dwa_planner/DWAPlanner" type="adaptive_dwa::DWAPlugin" base_class_type="nav2_core::Controller">
+    <description>Hardware-adaptive DWA planner with CPU/GPU acceleration</description>
+  </class>
+</library>
