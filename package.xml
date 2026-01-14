@@ -2,8 +2,8 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>adaptive_dwa_planner</name>
-  <version>1.0.0</version>
-  <description>Hardware-adaptive DWA local planner with CPU/GPU acceleration</description>
+  <version>2.0.0</version>
+  <description>Production-grade Nav2 adaptive DWA planner with CPU/GPU acceleration and dynamic obstacle prediction</description>
   <maintainer email="developer@example.com">Developer</maintainer>
   <license>Apache-2.0</license>
 
@@ -12,23 +12,35 @@
 
   <depend>rclcpp</depend>
   <depend>rclcpp_action</depend>
+  <depend>rclcpp_lifecycle</depend>
   <depend>nav2_core</depend>
   <depend>nav2_costmap_2d</depend>
   <depend>nav2_util</depend>
   <depend>nav2_msgs</depend>
+  <depend>nav2_common</depend>
+  <depend>nav2_planner</depend>
+  <depend>nav2_controller</depend>
   <depend>geometry_msgs</depend>
   <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
   <depend>pluginlib</depend>
   <depend>tf2</depend>
   <depend>tf2_geometry_msgs</depend>
   <depend>tf2_ros</depend>
+  <depend>laser_geometry</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>cv_bridge</depend>
+  <depend>libpcl-all-dev</depend>
 
   <test_depend>ament_cmake_gtest</test_depend>
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
 
   <export>
-    <nav2_core plugin="plugins.xml"/>
+    <nav2_core plugin="nav2_plugins/plugin.xml"/>
+    <nav2_costmap_2d plugin="costmap/plugin.xml"/>
     <build_type>ament_cmake</build_type>
   </export>
 </package>

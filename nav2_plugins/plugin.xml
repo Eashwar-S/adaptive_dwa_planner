@@ -1,0 +1,11 @@
+<library path="adaptive_dwa_controller">
+  <class name="adaptive_dwa_planner/AdaptiveDWAController" type="adaptive_dwa::AdaptiveDWAController" base_class_type="nav2_core::Controller">
+    <description>Hardware-adaptive DWA controller with CPU/GPU acceleration and dynamic obstacle prediction</description>
+  </class>
+</library>
+
+<library path="adaptive_dwa_planner_plugin">
+  <class name="adaptive_dwa_planner/AdaptiveDWAPlanner" type="adaptive_dwa::AdaptiveDWAPlanner" base_class_type="nav2_core::GlobalPlanner">
+    <description>Hardware-adaptive DWA global planner with obstacle prediction</description>
+  </class>
+</library>

@@ -1,0 +1,135 @@
+# Jackal Navigation Configuration for Adaptive DWA
+
+adaptive_dwa_planner:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 20.0
+    controller_patience: 2.0
+    planner_frequency: 1.0
+    planner_patience: 5.0
+
+    # Robot kinematics (diff-drive)
+    robot_type: 0
+
+    # Adaptive DWA Controller Parameters
+    AdaptiveDWAController:
+      plugin: "adaptive_dwa_planner/AdaptiveDWAController"
+      sim_time: 1.7
+      sim_granularity: 0.025
+      min_lookahead: 0.3
+      max_lookahead: 2.0
+      lookahead_dist: 1.0
+      vx_samples: 20
+      vth_samples: 20
+      max_vel_x: 0.5
+      min_vel_x: -0.3
+      max_vel_y: 0.0
+      min_vel_y: 0.0
+      max_vel_theta: 1.5
+      min_vel_theta: -1.5
+      acc_lim_x: 3.0
+      acc_lim_y: 0.0
+      acc_lim_theta: 4.0
+      decel_lim_x: -3.0
+      decel_lim_y: 0.0
+      decel_lim_theta: -4.0
+      goal_distance_bias: 24.0
+      path_distance_bias: 32.0
+      obstacle_cost_bias: 0.02
+      alignment_cost_bias: 0.0
+      rotation_stopped_vel: 0.1
+      trans_stopped_vel: 0.1
+      use_dwa: true
+      dist_threshold: 0.25
+      plan_timeout: 5.0
+      laser_topic: /front_laser/scan
+      pointcloud_topic: /velodyne_points
+
+    # Adaptive DWA Global Planner Parameters
+    AdaptiveDWAPlanner:
+      plugin: "adaptive_dwa_planner/AdaptiveDWAPlanner"
+      tolerance: 0.5
+      max_planning_time: 5.0
+      max_iterations: 100000
+      step_size: 0.1
+      min_dist_from_robot: 1.0
+      use_adaptive: true
+      use_prediction: true
+      prediction_horizon: 2.0
+      use_gpu: false
+
+local_costmap:
+  ros__parameters:
+    update_frequency: 5.0
+    publish_frequency: 2.0
+    global_frame: odom
+    robot_base_frame: base_link
+    use_sim_time: true
+    rolling_window: true
+    width: 6.0
+    height: 6.0
+    resolution: 0.05
+    robot_radius: 0.25
+
+    plugins: ["static_layer", "obstacle_layer", "inflation_layer", "predicted_obstacle_layer"]
+
+    static_layer:
+      plugin: "nav2_costmap_2d::StaticLayer"
+      map_subscribe_transient_local: true
+
+    obstacle_layer:
+      plugin: "nav2_costmap_2d::ObstacleLayer"
+      enabled: true
+      scan:
+        topic: /front_laser/scan
+        max_obstacle_height: 2.0
+        clearing: true
+        marking: true
+      point_cloud:
+        topic: /velodyne_points
+        max_obstacle_height: 2.0
+        min_obstacle_height: 0.0
+        clearing: true
+        marking: true
+
+    inflation_layer:
+      plugin: "nav2_costmap_2d::InflationLayer"
+      cost_scaling_factor: 3.0
+      inflation_radius: 0.6
+
+    predicted_obstacle_layer:
+      plugin: "adaptive_dwa_planner/PredictedObstacleLayer"
+      enabled: true
+      inflation_radius: 0.35
+      prediction_horizon: 2.0
+      obstacle_cost_value: 254.0
+      lethal_cost_threshold: 200.0
+      free_cost_value: 0.0
+      prediction_timeout: 0.5
+
+global_costmap:
+  ros__parameters:
+    update_frequency: 1.0
+    publish_frequency: 1.0
+    global_frame: map
+    robot_base_frame: base_link
+    use_sim_time: true
+
+    plugins: ["static_layer", "obstacle_layer", "inflation_layer", "predicted_obstacle_layer"]
+
+    static_layer:
+      plugin: "nav2_costmap_2d::StaticLayer"
+      map_subscribe_transient_local: true
+
+    obstacle_layer:
+      plugin: "nav2_costmap_2d::ObstacleLayer"
+      enabled: false
+
+    inflation_layer:
+      plugin: "nav2_costmap_2d::InflationLayer"
+      cost_scaling_factor: 3.0
+      inflation_radius: 0.6
+
+    predicted_obstacle_layer:
+      plugin: "adaptive_dwa_planner/PredictedObstacleLayer"
+      enabled: false

@@ -1,0 +1,5 @@
+<library path="predicted_obstacle_layer">
+  <class name="adaptive_dwa_planner/PredictedObstacleLayer" type="adaptive_dwa::PredictedObstacleLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Costmap layer that injects predicted dynamic obstacles into the navigation costmap</description>
+  </class>
+</library>
